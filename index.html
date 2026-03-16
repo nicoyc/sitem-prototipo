@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITEM - Prototipo de Alta Fidelidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">▦</div>
+        <div>
+          <h1>SITEM</h1>
+          <p>Inteligencia Territorial</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="inicio">Inicio</button>
+        <button class="nav-link" data-view="cartera">Cartera de Proyectos</button>
+        <button class="nav-link" data-view="mapa">Mapa de Inversiones</button>
+        <button class="nav-link" data-view="detalle">Detalle de Proyecto</button>
+        <button class="nav-link" data-view="tareas">Tareas y Seguimiento</button>
+        <button class="nav-link" data-view="reportes">Reportes</button>
+        <button class="nav-link" data-view="configuracion">Configuración</button>
+      </nav>
+      <div class="pilot-badge">Versión Piloto<br><strong>v0.1.0</strong></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="municipio">
+          <h2>Municipalidad de Navidad</h2>
+          <span>Región de O'Higgins</span>
+        </div>
+        <label class="search">
+          <input type="text" placeholder="Buscar proyectos, tareas, documentos..." />
+        </label>
+        <div class="top-actions">
+          <select>
+            <option>Año 2024</option>
+            <option>Año 2025</option>
+          </select>
+          <button class="icon-btn">🔔<span>3</span></button>
+          <div class="user">Carlos Muñoz<br><small>Jefe SECPLA</small></div>
+        </div>
+      </header>
+
+      <section class="view active" id="inicio">
+        <div class="view-header">
+          <h3>Dashboard Ejecutivo</h3>
+          <p>Vista general de la cartera de proyectos e inversiones municipales</p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi card tone-neutral"><h4>Total Proyectos</h4><strong>42</strong><p>Cartera activa 2024-2025</p></article>
+          <article class="kpi card tone-blue"><h4>Inversión Total</h4><strong>$13.540 MM</strong><p>$9.810 MM comprometidos</p></article>
+          <article class="kpi card tone-green"><h4>En Ejecución</h4><strong>16</strong><p>Con avance físico sobre 35%</p></article>
+          <article class="kpi card tone-red"><h4>Atrasados</h4><strong>7</strong><p>3 con desvío crítico</p></article>
+          <article class="kpi card tone-amber"><h4>Por Rendir</h4><strong>5</strong><p>Rendiciones al 31 de marzo</p></article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-title">Distribución por Etapa</div>
+            <div class="bar-list">
+              <div><span>Idea</span><b style="width:18%">3</b></div>
+              <div><span>Formulación</span><b style="width:35%">6</b></div>
+              <div><span>Financiamiento</span><b style="width:29%">5</b></div>
+              <div><span>Licitación</span><b style="width:41%">7</b></div>
+              <div><span>Ejecución</span><b style="width:94%">16</b></div>
+              <div><span>Rendición</span><b style="width:24%">4</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title">Por Fuente de Financiamiento</div>
+            <div class="donut-layout">
+              <div class="donut"></div>
+              <ul>
+                <li><i class="dot municipal"></i>Municipal <strong>8</strong><em>$1.240 MM</em></li>
+                <li><i class="dot fril"></i>FRIL <strong>9</strong><em>$2.870 MM</em></li>
+                <li><i class="dot fndr"></i>FNDR <strong>12</strong><em>$5.600 MM</em></li>
+                <li><i class="dot sectorial"></i>Sectorial <strong>10</strong><em>$3.100 MM</em></li>
+                <li><i class="dot otros"></i>Otros <strong>3</strong><em>$730 MM</em></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-title">Proyectos Críticos</div>
+            <ul class="list">
+              <li><span>PRY-2024-018 Plaza Cívica Rapel</span><span class="badge danger">Atrasado 27 días</span></li>
+              <li><span>PRY-2024-026 APR Los Boldos</span><span class="badge warning">Sin decreto</span></li>
+              <li><span>PRY-2025-004 Mejoramiento CESFAM</span><span class="badge danger">Sobre costo 12%</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-title">Próximos Hitos</div>
+            <ul class="timeline">
+              <li><strong>22 Mar</strong> Cierre licitación multicancha Matanzas</li>
+              <li><strong>26 Mar</strong> Entrega informe DOM - pavimentos</li>
+              <li><strong>02 Abr</strong> Rendición FRIL alumbrado público</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-title">Alertas Destacadas</div>
+            <ul class="list compact">
+              <li><span>Rendiciones pendientes</span><strong class="text-danger">5</strong></li>
+              <li><span>Plazos vencidos</span><strong class="text-danger">9</strong></li>
+              <li><span>Licitaciones próximas (15 días)</span><strong class="text-amber">4</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-title">Tareas Pendientes por Unidad</div>
+            <div class="unit-grid">
+              <div><h5>SECPLA</h5><p>18 tareas</p></div>
+              <div><h5>DOM</h5><p>12 tareas</p></div>
+              <div><h5>DAF</h5><p>9 tareas</p></div>
+              <div><h5>Alcaldía</h5><p>4 tareas</p></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title">Mini Mapa Territorial</div>
+            <div class="mini-map">
+              <div class="sector s1">Centro (12)</div>
+              <div class="sector s2">Norponiente (5)</div>
+              <div class="sector s3">Costa (9)</div>
+              <div class="sector s4">Rural Sur (16)</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="cartera">
+        <div class="view-header">
+          <h3>Cartera de Proyectos</h3>
+          <p>Gestión consolidada y seguimiento operativo de iniciativas municipales</p>
+        </div>
+        <article class="card filters">
+          <div class="filter-row">
+            <input placeholder="Buscar por código o nombre" />
+            <select><option>Todas las etapas</option><option>Ejecución</option><option>Licitación</option></select>
+            <select><option>Todas las fuentes</option><option>FNDR</option><option>FRIL</option></select>
+            <select><option>Todos los sectores</option><option>Centro</option><option>Costa</option></select>
+            <select><option>Todas las unidades</option><option>SECPLA</option><option>DOM</option></select>
+            <select><option>Criticidad: todas</option><option>Alta</option><option>Media</option></select>
+            <button class="btn">Vista Tabla</button>
+            <button class="btn ghost">Vista Cards</button>
+          </div>
+          <div class="summary-row">
+            <span>34 proyectos filtrados</span>
+            <span>Inversión: $10.820 MM</span>
+            <span>12 en ejecución</span>
+            <span>5 en riesgo</span>
+          </div>
+        </article>
+
+        <article class="card table-card">
+          <table>
+            <thead>
+              <tr><th>Código</th><th>Nombre</th><th>Sector</th><th>Unidad</th><th>Etapa</th><th>Avance</th><th>Presupuesto</th><th>Fuente</th><th>Compromiso</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>PRY-2024-018</td><td>Plaza Cívica Rapel</td><td>Costa</td><td>DOM</td><td>Ejecución</td><td><div class="progress"><i style="width:62%"></i></div></td><td>$420 MM</td><td>FNDR</td><td>30-04-2026</td><td><span class="badge danger">Atrasado</span></td><td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Avance</a> · <a href="#">Doc</a></td></tr>
+              <tr><td>PRY-2024-021</td><td>Pavimentos Villa Esperanza</td><td>Centro</td><td>SECPLA</td><td>Licitación</td><td><div class="progress"><i style="width:48%"></i></div></td><td>$1.150 MM</td><td>Sectorial</td><td>18-05-2026</td><td><span class="badge warning">En riesgo</span></td><td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Avance</a> · <a href="#">Doc</a></td></tr>
+              <tr><td>PRY-2025-004</td><td>Mejoramiento CESFAM Navidad</td><td>Centro</td><td>SECPLA</td><td>Formulación</td><td><div class="progress"><i style="width:31%"></i></div></td><td>$2.340 MM</td><td>FNDR</td><td>20-07-2026</td><td><span class="badge info">Normal</span></td><td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Avance</a> · <a href="#">Doc</a></td></tr>
+              <tr><td>PRY-2024-026</td><td>APR Los Boldos</td><td>Rural Sur</td><td>DOM</td><td>Financiamiento</td><td><div class="progress"><i style="width:55%"></i></div></td><td>$680 MM</td><td>FRIL</td><td>12-06-2026</td><td><span class="badge warning">Observado</span></td><td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Avance</a> · <a href="#">Doc</a></td></tr>
+              <tr><td>PRY-2025-011</td><td>Alumbrado Ruta I-90</td><td>Norponiente</td><td>DAF</td><td>Rendición</td><td><div class="progress"><i style="width:90%"></i></div></td><td>$290 MM</td><td>Municipal</td><td>28-03-2026</td><td><span class="badge danger">Vencido</span></td><td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Avance</a> · <a href="#">Doc</a></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="view" id="mapa">
+        <div class="view-header">
+          <h3>Mapa de Inversiones</h3>
+          <p>Inteligencia territorial para priorización y cobertura de cartera</p>
+        </div>
+
+        <div class="grid-map">
+          <article class="card map-card">
+            <div class="map-filters">
+              <select><option>Tipo: todos</option></select>
+              <select><option>Etapa: todas</option></select>
+              <select><option>Fuente: todas</option></select>
+              <select><option>Año: 2024-2025</option></select>
+            </div>
+            <div class="map-placeholder">
+              <div class="pin p1">PRY-018</div>
+              <div class="pin p2">PRY-021</div>
+              <div class="pin p3">PRY-026</div>
+              <div class="pin p4">PRY-011</div>
+              <div class="pin p5">PRY-030</div>
+            </div>
+            <div class="legend">
+              <span><i class="l blue"></i>Equipamiento</span>
+              <span><i class="l green"></i>Vialidad</span>
+              <span><i class="l amber"></i>Espacios públicos</span>
+              <span><i class="l red"></i>Sanitario</span>
+            </div>
+          </article>
+
+          <article class="side-stack">
+            <div class="card">
+              <div class="card-title">Indicadores Territoriales</div>
+              <ul class="list compact">
+                <li><span>Inversión Centro</span><strong>$4.260 MM</strong></li>
+                <li><span>Inversión Costa</span><strong>$2.980 MM</strong></li>
+                <li><span>Inversión Rural Sur</span><strong>$5.140 MM</strong></li>
+                <li><span>Proyectos activos</span><strong>16</strong></li>
+                <li><span>Zonas baja inversión</span><strong class="text-amber">Norponiente</strong></li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">Ficha de Proyecto Seleccionado</div>
+              <p><strong>Plaza Cívica Rapel</strong></p>
+              <p>Monto: $420 MM</p>
+              <p>Estado: <span class="badge warning">En ejecución con desvío</span></p>
+              <p>Avance físico: 62%</p>
+            </div>
+            <div class="card insight">
+              <div class="card-title">Insights Territoriales</div>
+              <p>Sector norponiente concentra baja inversión relativa (11% del total) y solo 3 proyectos vigentes.</p>
+              <p>Zona centro presenta alta concentración de proyectos en ejecución simultánea (8 iniciativas).</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="detalle">
+        <div class="view-header">
+          <h3>Detalle de Proyecto</h3>
+          <p>Seguimiento integral, trazabilidad y soporte de auditoría</p>
+        </div>
+
+        <article class="card project-head">
+          <div>
+            <h4>Plaza Cívica Rapel</h4>
+            <p>Código: PRY-2024-018 · Unidad responsable: DOM · Estado general: <span class="badge warning">En riesgo</span></p>
+          </div>
+          <div class="semaforo">🟡</div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">Avance General</div>
+          <div class="progress large"><i style="width:62%"></i></div>
+          <small>62% avance físico · 58% avance financiero · fecha compromiso 30-04-2026</small>
+        </article>
+
+        <div class="tabs">
+          <button class="tab active">Resumen</button>
+          <button class="tab">Cronograma</button>
+          <button class="tab">Financiero</button>
+          <button class="tab">Documentos</button>
+          <button class="tab">Tareas</button>
+          <button class="tab">Trazabilidad</button>
+        </div>
+
+        <div class="grid-2 detail-grid">
+          <article class="card">
+            <div class="card-title">Hitos del Proyecto</div>
+            <ul class="timeline">
+              <li><strong>Formulación</strong> Aprobada - 18 Ene 2025</li>
+              <li><strong>Financiamiento</strong> RS obtenido - 03 Mar 2025</li>
+              <li><strong>Licitación</strong> Adjudicada - 10 Oct 2025</li>
+              <li><strong>Ejecución</strong> En curso - 62%</li>
+              <li><strong>Rendición</strong> Pendiente programada - Jun 2026</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-title">Panel Financiero</div>
+            <ul class="list compact">
+              <li><span>Presupuesto aprobado</span><strong>$420 MM</strong></li>
+              <li><span>Ejecutado</span><strong>$244 MM</strong></li>
+              <li><span>Saldo</span><strong>$176 MM</strong></li>
+              <li><span>Pagos realizados</span><strong>7 estados de pago</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2 detail-grid">
+          <article class="card">
+            <div class="card-title">Documentos Clave</div>
+            <ul class="list">
+              <li>Bases de licitación v3.pdf</li>
+              <li>Contrato obra civil firmado.pdf</li>
+              <li>Informe ITO febrero 2026.pdf</li>
+              <li>Estado de pago N°7.xlsx</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-title">Trazabilidad / Historial</div>
+            <ul class="timeline">
+              <li>12 Mar 2026 · DOM reporta atraso por lluvias (6 días)</li>
+              <li>05 Mar 2026 · SECPLA actualiza cronograma contractual</li>
+              <li>28 Feb 2026 · DAF valida estado de pago N°7</li>
+              <li>14 Feb 2026 · Comité técnico municipal revisa avance</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card right-info">
+          <div class="card-title">Responsables y Próximos Pasos</div>
+          <p>Responsable técnico: Ana Rojas (DOM)</p>
+          <p>Responsable financiero: Luis Herrera (DAF)</p>
+          <p>Próximo paso: acta de terreno y ajuste de carta Gantt al 22-03-2026.</p>
+        </article>
+      </section>
+
+      <section class="view" id="tareas">
+        <div class="view-header">
+          <h3>Tareas y Seguimiento</h3>
+          <p>Coordinación inter-unidades para continuidad operativa municipal</p>
+        </div>
+
+        <article class="card filters">
+          <div class="filter-row">
+            <select><option>Usuario: todos</option></select>
+            <select><option>Unidad: todas</option></select>
+            <select><option>Estado: todos</option></select>
+            <select><option>Criticidad: todas</option></select>
+            <select><option>Plazo: próximos 30 días</option></select>
+          </div>
+          <div class="summary-row">
+            <span>Tareas abiertas: 43</span>
+            <span>Vencidas: 8</span>
+            <span>Bloqueadas: 6</span>
+          </div>
+        </article>
+
+        <div class="kanban-layout">
+          <article class="kanban-col card">
+            <h4>Pendientes <span>14</span></h4>
+            <div class="task high"><p>Subir decreto financiamiento PRY-026</p><small>Proyecto: APR Los Boldos · DOM · 20-03-2026</small></div>
+            <div class="task med"><p>Validar minuta concejo PRY-032</p><small>Proyecto: Sede Comunitaria La Vega · SECPLA · 21-03-2026</small></div>
+          </article>
+          <article class="kanban-col card">
+            <h4>En Curso <span>15</span></h4>
+            <div class="task med"><p>Actualizar avance físico PRY-018</p><small>Proyecto: Plaza Rapel · DOM · 19-03-2026</small></div>
+            <div class="task low"><p>Cargar fotografías de terreno</p><small>Proyecto: Plaza Rapel · ITO · 22-03-2026</small></div>
+          </article>
+          <article class="kanban-col card">
+            <h4>Bloqueadas <span>6</span></h4>
+            <div class="task high"><p>Emitir orden de compra luminarias</p><small>Proyecto: PRY-011 · DAF · vencida 12-03-2026</small></div>
+            <div class="task high"><p>Recepcionar certificado sanitario</p><small>Proyecto: PRY-026 · DOM · vencida 15-03-2026</small></div>
+          </article>
+          <article class="kanban-col card">
+            <h4>Finalizadas <span>8</span></h4>
+            <div class="task low"><p>Enviar informe semanal alcaldía</p><small>Proyecto: Consolidado · SECPLA · 14-03-2026</small></div>
+            <div class="task low"><p>Publicar bases en Mercado Público</p><small>Proyecto: PRY-021 · Compras · 10-03-2026</small></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-title">Carga de Trabajo por Unidad</div>
+            <div class="bar-list compact-bars">
+              <div><span>SECPLA</span><b style="width:74%">18</b></div>
+              <div><span>DOM</span><b style="width:66%">16</b></div>
+              <div><span>DAF</span><b style="width:38%">9</b></div>
+              <div><span>Alcaldía</span><b style="width:21%">5</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title">Actividad Reciente</div>
+            <ul class="timeline">
+              <li>Hoy 09:12 · DOM marcó tarea bloqueada en PRY-011</li>
+              <li>Hoy 08:40 · SECPLA reasignó tarea a Unidad Jurídica</li>
+              <li>Ayer 18:22 · DAF cerró revisión estado de pago PRY-018</li>
+              <li>Ayer 17:05 · Notificación de 3 tareas vencidas</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="reportes">
+        <div class="view-header">
+          <h3>Reporte Ejecutivo PDF</h3>
+          <p>Bloque reutilizable para salida ejecutiva a concejo y control interno</p>
+        </div>
+        <article class="card pdf-preview">
+          <h4>Resumen Ejecutivo - Cartera Trimestral</h4>
+          <p>Corte al 15 de marzo de 2026 · Municipalidad de Navidad</p>
+          <div class="pdf-grid">
+            <div><strong>42</strong><span>Proyectos Activos</span></div>
+            <div><strong>$13.540 MM</strong><span>Inversión Total</span></div>
+            <div><strong>16</strong><span>En Ejecución</span></div>
+            <div><strong>7</strong><span>En Riesgo</span></div>
+          </div>
+          <button class="btn">Generar PDF Ejecutivo</button>
+        </article>
+      </section>
+
+      <section class="view" id="configuracion">
+        <div class="view-header">
+          <h3>Configuración</h3>
+          <p>Parámetros generales del prototipo</p>
+        </div>
+        <article class="card"><p>Vista de configuración referencial para mantener la navegación completa del sistema.</p></article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
